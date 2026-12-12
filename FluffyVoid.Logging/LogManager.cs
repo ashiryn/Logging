@@ -15,7 +15,7 @@ namespace FluffyVoid.Logging
     public partial class LogManager
     {
         /// <summary>
-        ///     The maximum number of log update per dispatch
+        ///     The maximum number of log updates per dispatch
         /// </summary>
         private const int MaximumLogsPerUpdate = 5;
 
@@ -54,7 +54,7 @@ namespace FluffyVoid.Logging
         /// </summary>
         protected object LogLock { get; } = new object();
         /// <summary>
-        ///     Queue used to register data for logging in a thread safe way
+        ///     Queue used to register data for logging in a thread-safe way
         /// </summary>
         protected Queue<LogQueueData> LogQueue { get; } =
             new Queue<LogQueueData>();
@@ -80,7 +80,6 @@ namespace FluffyVoid.Logging
         {
             _poolManager = new LogPoolManager(20);
         }
-
         /// <summary>
         ///     Function used to add a new log target to the LogManager if it does not
         ///     already exist
@@ -110,10 +109,10 @@ namespace FluffyVoid.Logging
         /// <typeparam name="TType">The type of LogInformation to retrieve</typeparam>
         /// <returns>A LogInformation object from the object pool</returns>
         public static LogInformation GetLogInformation<TType>(object message,
-            string source,
-            string color = "",
-            Severity severity = Severity.Debug,
-            Exception? ex = null)
+                                                              string source,
+                                                              string color = "",
+                                                              Severity severity = Severity.Debug,
+                                                              Exception? ex = null)
             where TType : LogInformation
         {
             lock (Instance.LogLock)
@@ -286,6 +285,14 @@ namespace FluffyVoid.Logging
                     Instance._logTargets.Remove(target);
                 }
             }
+        }
+
+        /// <summary>
+        ///     Resets the singleton instance for reinitialization
+        /// </summary>
+        public static void Reset()
+        {
+            s_instance = null;
         }
         /// <summary>
         ///     Function used to set the maximum lines to include in the callstack
